@@ -1,300 +1,84 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Walker Mídia - Financeiro</title>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#f4f6fa;color:#222}
-.container{max-width:1000px;margin:auto;padding:15px}
-h2{color:#174ea6;margin-bottom:18px}
-.painel{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
-
-.btn-menu{
-position:fixed;top:15px;left:15px;z-index:1001;
-background:#174ea6;color:white;border:0;
-padding:10px 15px;border-radius:8px;font-size:22px
-}
-.menu-lateral{
-position:fixed;top:0;left:0;width:260px;height:100vh;
-background:#174ea6;color:white;padding-top:75px;
-z-index:1000;transform:translateX(-100%);
-transition:transform .3s;box-shadow:2px 0 8px #0002
-}
-.menu-lateral.aberto{transform:translateX(0)}
-.menu-lateral h2{
-color:white;text-align:center;padding:15px;
-border-bottom:1px solid #ffffff44
-}
-.menu-item{padding:17px 25px;font-size:17px;cursor:pointer}
-.menu-item:hover,.menu-item.ativo{background:#ffffff2b}
-.conteudo{padding-top:70px}
-.data{text-align:right;color:#666;margin-bottom:15px}
-.tela{display:none}
-.tela.ativa{display:block}
-
-.upload{display:block;background:#174ea6;color:white;padding:15px;text-align:center;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:12px}
-input[type=file]{display:none}
-input[type=number],input[type=text],input[type=date],select{
-width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;margin:7px 0 14px;font-size:16px;background:white
-}
-#preview{display:none;width:100%;max-height:220px;object-fit:contain;margin:10px 0}
-#pdfPreview{display:none;width:100%;height:420px;border:1px solid #ddd;margin:10px 0}
-#textoExtraido{display:none;width:100%;min-height:130px;padding:10px}
-button{padding:13px;border:0;border-radius:8px;background:#168447;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.botao-azul{background:#174ea6}
-.botao-vermelho{background:#b42318}
-.total{font-size:25px;font-weight:bold;color:#168447}
-.total-selecionado{font-size:22px;font-weight:bold;color:#174ea6}
-.resumo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.resumo-item{background:#f4f6fa;padding:14px;border-radius:9px;min-width:0}
-.resumo-item small{display:block;color:#666;margin-bottom:8px}
-.mes{background:white;padding:15px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 8px #0001}
-.mes h3{color:#174ea6;text-transform:capitalize;margin:0 0 12px}
-.mes-total{background:#eef4ff;color:#174ea6;padding:13px;border-radius:8px;margin-top:12px;font-weight:bold}
-.mes-total strong{display:block;font-size:21px;margin-top:5px}
-.tabela{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:white;min-width:720px}
-th,td{padding:11px 7px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
-th{background:#174ea6;color:white}
-.selecao{width:21px;height:21px;accent-color:#174ea6;cursor:pointer}
-.foto{width:55px;height:55px;object-fit:cover;border-radius:5px;cursor:pointer}
-.abrir-arquivo{background:#174ea6;padding:9px;font-size:12px;width:auto}
-#mensagem,#mensagemEdicao{margin:12px 0;font-size:14px;overflow-wrap:anywhere}
-.vazio{text-align:center;color:#777;padding:20px}
-.acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.acoes button{flex:1;min-width:130px}
-#painelEdicao{display:none;border:2px solid #174ea6}
-#modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:15px;z-index:1010}
-#modal img{max-width:100%;max-height:90vh}
-.ajuda{font-size:13px;color:#666;margin-top:-8px;margin-bottom:14px}
-.participacao{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.participacao span{display:inline-block;padding:6px 8px;border-radius:6px;font-size:12px;font-weight:bold}
-.voce{background:#dcfce7;color:#166534}
-.esposa{background:#fef3c7;color:#92400e}
-.nao-informada{color:#777;font-size:12px}
-.tipo-entrada{color:#168447;font-weight:bold}
-.tipo-saida{color:#b42318;font-weight:bold}
-.linha-entrada td{background:#dcfce7!important}
-.linha-saida td{background:#fee2e2!important}
-.linha-selecionada td{background:#dbeafe!important}
-
-@media(max-width:500px){
-.container{padding:10px}
-.resumo{grid-template-columns:1fr}
-th,td{font-size:11px;padding:8px 4px}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f4f6fa;color:#222}.container{max-width:1000px;margin:auto;padding:15px}h2{color:#174ea6;margin-bottom:18px}.painel{background:white;padding:18px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 8px #0001}
+.btn-menu{position:fixed;top:15px;left:15px;z-index:1001;background:#174ea6;color:white;border:0;padding:10px 15px;border-radius:8px;font-size:22px}.menu-lateral{position:fixed;top:0;left:0;width:260px;height:100vh;background:#174ea6;color:white;padding-top:75px;z-index:1000;transform:translateX(-100%);transition:transform .3s;box-shadow:2px 0 8px #0002}.menu-lateral.aberto{transform:translateX(0)}.menu-lateral h2{color:white;text-align:center;padding:15px;border-bottom:1px solid #ffffff44}.menu-item{padding:17px 25px;font-size:17px;cursor:pointer}.menu-item:hover,.menu-item.ativo{background:#ffffff2b}.conteudo{padding-top:70px}.data{text-align:right;color:#666;margin-bottom:15px}.tela{display:none}.tela.ativa{display:block}
+.upload{display:block;background:#174ea6;color:white;padding:15px;text-align:center;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:12px}input[type=file]{display:none}input[type=number],input[type=text],input[type=date],select{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;margin:7px 0 14px;font-size:16px;background:white}#preview{display:none;width:100%;max-height:220px;object-fit:contain;margin:10px 0}#pdfPreview{display:none;width:100%;height:420px;border:1px solid #ddd;margin:10px 0}#textoExtraido{display:none;width:100%;min-height:130px;padding:10px}button{padding:13px;border:0;border-radius:8px;background:#168447;color:white;font-size:15px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}.botao-azul{background:#174ea6}.botao-vermelho{background:#b42318}.total{font-size:25px;font-weight:bold;color:#168447}.total-selecionado{font-size:22px;font-weight:bold;color:#174ea6}.resumo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.resumo-item{background:#f4f6fa;padding:14px;border-radius:9px;min-width:0}.resumo-item small{display:block;color:#666;margin-bottom:8px}.mes{background:white;padding:15px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 8px #0001}.mes h3{color:#174ea6;text-transform:capitalize;margin:0 0 12px}.mes-total{background:#eef4ff;color:#174ea6;padding:13px;border-radius:8px;margin-top:12px;font-weight:bold}.mes-total strong{display:block;font-size:21px;margin-top:5px}.tabela{overflow-x:auto}table{width:100%;border-collapse:collapse;background:white;min-width:720px}th,td{padding:11px 7px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}th{background:#174ea6;color:white}.selecao{width:21px;height:21px;accent-color:#174ea6;cursor:pointer}.foto{width:55px;height:55px;object-fit:cover;border-radius:5px;cursor:pointer}.abrir-arquivo{background:#174ea6;padding:9px;font-size:12px;width:auto}#mensagem,#mensagemEdicao{margin:12px 0;font-size:14px;overflow-wrap:anywhere}.vazio{text-align:center;color:#777;padding:20px}.acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.acoes button{flex:1;min-width:130px}#painelEdicao{display:none;border:2px solid #174ea6}#modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:15px;z-index:1010}#modal img{max-width:100%;max-height:90vh}.ajuda{font-size:13px;color:#666;margin-top:-8px;margin-bottom:14px}.participacao{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.participacao span{display:inline-block;padding:6px 8px;border-radius:6px;font-size:12px;font-weight:bold}.voce{background:#dcfce7;color:#166534}.esposa{background:#fef3c7;color:#92400e}.nao-informada{color:#777;font-size:12px}.tipo-entrada{color:#168447;font-weight:bold}.tipo-saida{color:#b42318;font-weight:bold}.linha-entrada td{background:#dcfce7!important}.linha-saida td{background:#fee2e2!important}.linha-selecionada td{background:#dbeafe!important}
+/* GRÁFICO / RECUPERAÇÃO */
+.grafico-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grafico-card{background:#f4f6fa;padding:14px;border-radius:9px}.grafico-card small{display:block;color:#666;margin-bottom:8px}.grafico-numero{font-size:21px;font-weight:bold}.barra-fundo{height:16px;background:#e5e7eb;border-radius:20px;overflow:hidden;display:flex;margin:10px 0}.barra-paga{height:100%;background:#168447;width:0}.barra-pendente{height:100%;background:#b42318;width:0}.compromisso{border:1px solid #e2e8f0;border-radius:9px;padding:13px;margin:10px 0;background:#fff}.compromisso-topo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.status-pago{color:#168447;font-weight:bold}.status-pendente{color:#b42318;font-weight:bold}.compromisso-detalhes{font-size:13px;color:#555;line-height:1.7;margin-top:8px}.compromisso button{margin-top:10px}.config-linha{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.config-linha>div{flex:1;min-width:180px}.config-linha button{margin-bottom:14px}
+@media(max-width:600px){.container{padding:10px}.resumo,.grafico-resumo{grid-template-columns:1fr}th,td{font-size:11px;padding:8px 4px}}
 </style>
 </head>
-
 <body>
-
 <button class="btn-menu" id="btnToggle">☰</button>
-
-<nav class="menu-lateral" id="menuLateral">
-<h2>WALKER MÍDIA</h2>
-<div class="menu-item ativo" data-tela="uploads">📤 UPLOADS</div>
-<div class="menu-item" data-tela="lista">📋 LISTA</div>
-<div class="menu-item" data-tela="imposto">🧾 IMPOSTO</div>
-<div class="menu-item" data-tela="historico">📖 HISTÓRICO</div>
-<div class="menu-item" data-tela="renda">💰 RENDA</div>
-</nav>
-
-<div class="container conteudo">
-
-<div class="data" id="dataHoje"></div>
-
-<!-- UPLOADS -->
-<section class="tela ativa" id="tela-uploads">
-<h2>📤 Uploads de comprovantes</h2>
-
-<div class="painel">
-<h3>1. Subir comprovante</h3>
-
-<label class="upload" for="foto">📷 BUSCAR FOTO OU PDF</label>
-<input type="file" id="foto" accept="image/*,application/pdf,.pdf">
-
-<div id="nomeArquivo"></div>
-<img id="preview" alt="Foto selecionada">
-<iframe id="pdfPreview" title="Visualização do PDF"></iframe>
-
-<h3>Texto encontrado no PDF</h3>
-<textarea id="textoExtraido" readonly></textarea>
-
-<h3>2. Dados do comprovante</h3>
-
-<label>Data do comprovante</label>
-<input type="date" id="dataComprovante">
-
-<label>Valor total da conta (R$)</label>
-<input type="number" id="valor" placeholder="Ex: 400.00" step="0.01" min="0.01">
-
-<label>Descrição</label>
-<input type="text" id="descricao" placeholder="Ex: Serviço realizado">
-
-<label>Tipo de lançamento</label>
-<select id="tipo">
-<option value="">Selecione</option>
-<option value="entrada">Entrada</option>
-<option value="saida">Saída</option>
-</select>
-
-<label>Participação da esposa (R$)</label>
-<input type="number" id="participacaoEsposa" placeholder="Ex: 100.00" step="0.01" min="0">
-
-<div class="ajuda">
-Se só você pagou, deixe 0. Se sua esposa pagou tudo, coloque o valor total.
+<nav class="menu-lateral" id="menuLateral"><h2>WALKER MÍDIA</h2>
+<div class="menu-item ativo" data-tela="uploads">📤 UPLOADS</div><div class="menu-item" data-tela="lista">📋 LISTA</div><div class="menu-item" data-tela="imposto">🧾 IMPOSTO</div><div class="menu-item" data-tela="historico">📖 HISTÓRICO</div><div class="menu-item" data-tela="renda">💰 RENDA</div><div class="menu-item" data-tela="grafico">📊 GRÁFICO</div></nav>
+<div class="container conteudo"><div class="data" id="dataHoje"></div>
+<section class="tela ativa" id="tela-uploads"><h2>📤 Uploads de comprovantes</h2><div class="painel"><h3>1. Subir comprovante</h3><label class="upload" for="foto">📷 BUSCAR FOTO OU PDF</label><input type="file" id="foto" accept="image/*,application/pdf,.pdf"><div id="nomeArquivo"></div><img id="preview" alt="Foto selecionada"><iframe id="pdfPreview" title="Visualização do PDF"></iframe><h3>Texto encontrado no PDF</h3><textarea id="textoExtraido" readonly></textarea><h3>2. Dados do comprovante</h3><label>Data do comprovante</label><input type="date" id="dataComprovante"><label>Valor total da conta (R$)</label><input type="number" id="valor" placeholder="Ex: 400.00" step="0.01" min="0.01"><label>Descrição</label><input type="text" id="descricao" placeholder="Ex: Serviço realizado"><label>Tipo de lançamento</label><select id="tipo"><option value="">Selecione</option><option value="entrada">Entrada</option><option value="saida">Saída</option></select><label>Participação da esposa (R$)</label><input type="number" id="participacaoEsposa" placeholder="Ex: 100.00" step="0.01" min="0"><div class="ajuda">Se só você pagou, deixe 0. Se sua esposa pagou tudo, coloque o valor total.</div><div id="previaParticipacao" class="participacao"></div><button id="salvar" style="width:100%">SALVAR LANÇAMENTO</button><div id="mensagem"></div></div></section>
+<section class="tela" id="tela-lista"><h2>📋 Lista de lançamentos</h2><div class="painel"><h3>Resumo financeiro</h3><div class="resumo"><div class="resumo-item"><small>TOTAL GERAL — TODOS OS MESES</small><div class="total" id="total">R$ 0,00</div></div><div class="resumo-item"><small>TOTAL SELECIONADO</small><div class="total-selecionado" id="totalSelecionado">R$ 0,00</div><small id="quantidadeSelecionada">0 comprovantes selecionados</small></div></div></div><div class="painel"><h3>Histórico de lançamentos</h3><div class="acoes" id="acoesSelecao" style="display:none"><button class="botao-azul" id="alterarSelecionado">ALTERAR</button><button class="botao-vermelho" id="excluirSelecionado">TIRAR DA LISTA</button><button class="botao-vermelho" id="sairSelecao">SAIR DA SELEÇÃO</button></div><div id="meses">Carregando comprovantes...</div></div><div class="painel" id="painelEdicao"><h3>Alterar comprovante</h3><p id="arquivoEdicaoInfo"></p><img id="imagemEdicao" style="display:none;width:100%;max-height:250px;object-fit:contain"><iframe id="pdfEdicao" style="display:none;width:100%;height:400px"></iframe><label>Data do comprovante</label><input type="date" id="editarData"><label>Valor total da conta (R$)</label><input type="number" id="editarValor" step="0.01" min="0.01"><label>Descrição</label><input type="text" id="editarDescricao"><label>Tipo de lançamento</label><select id="editarTipo"><option value="">Selecione</option><option value="entrada">Entrada</option><option value="saida">Saída</option></select><label>Participação da esposa (R$)</label><input type="number" id="editarParticipacaoEsposa" step="0.01" min="0"><div class="ajuda">O valor restante será identificado como sua participação.</div><div id="previaEdicaoParticipacao" class="participacao"></div><div class="acoes"><button id="salvarEdicao">SALVAR ALTERAÇÃO</button><button class="botao-vermelho" id="cancelarEdicao">CANCELAR</button></div><div id="mensagemEdicao"></div></div></section>
+<section class="tela" id="tela-imposto"><h2>🧾 Controle de impostos</h2><div class="painel"><h3>Organização tributária</h3><p>Área reservada para organizar rendimentos, despesas e documentos fiscais.</p><p style="margin-top:12px;color:#777">Próxima etapa: adicionar relatórios e documentos para consulta.</p></div></section>
+<section class="tela" id="tela-historico"><h2>📖 Histórico</h2><div class="painel"><p>Área reservada para futuras consultas.</p></div></section>
+<section class="tela" id="tela-renda"><h2>💰 Comprovante de renda</h2><div class="painel"><h3>Declaração de renda</h3><p>Área para calcular sua renda a partir dos lançamentos de entrada e gerar declaração em PDF.</p><p style="margin-top:12px;color:#777">A declaração será preenchida com os valores reais registrados no Firebase.</p></div></section>
+<section class="tela" id="tela-grafico"><h2>📊 Recuperação financeira</h2><div class="painel"><h3>Configuração dos novos compromissos</h3><p class="ajuda" style="margin:8px 0">Cada nova saída gera um compromisso de 30% do valor, mais o adicional configurado. Alterar o adicional não modifica compromissos já criados.</p><div class="config-linha"><div><label>Adicional por nova saída (R$)</label><input type="number" id="adicionalGrafico" min="0" step="0.01" value="11"></div><button id="salvarAdicional" class="botao-azul">SALVAR ADICIONAL</button></div><div id="mensagemGrafico" class="ajuda"></div></div>
+<div class="painel"><h3>Resumo dos compromissos</h3><div class="grafico-resumo"><div class="grafico-card"><small>TOTAL DE COMPROMISSOS</small><div class="grafico-numero" id="totalCompromissos">R$ 0,00</div></div><div class="grafico-card"><small>VALOR PAGO</small><div class="grafico-numero status-pago" id="totalPago">R$ 0,00</div></div><div class="grafico-card"><small>VALOR PENDENTE</small><div class="grafico-numero status-pendente" id="totalPendente">R$ 0,00</div></div></div><div class="barra-fundo"><div id="barraPaga" class="barra-paga"></div><div id="barraPendente" class="barra-pendente"></div></div><div class="ajuda">Verde = pago · Vermelho = pendente</div></div>
+<div class="painel"><h3>Detalhamento individual</h3><div id="listaCompromissos">Carregando compromissos...</div></div></section>
 </div>
-
-<div id="previaParticipacao" class="participacao"></div>
-
-<button id="salvar" style="width:100%">SALVAR LANÇAMENTO</button>
-<div id="mensagem"></div>
-</div>
-</section>
-
-<!-- LISTA -->
-<section class="tela" id="tela-lista">
-<h2>📋 Lista de lançamentos</h2>
-
-<div class="painel">
-<h3>Resumo financeiro</h3>
-<div class="resumo">
-<div class="resumo-item">
-<small>TOTAL GERAL — TODOS OS MESES</small>
-<div class="total" id="total">R$ 0,00</div>
-</div>
-<div class="resumo-item">
-<small>TOTAL SELECIONADO</small>
-<div class="total-selecionado" id="totalSelecionado">R$ 0,00</div>
-<small id="quantidadeSelecionada">0 comprovantes selecionados</small>
-</div>
-</div>
-</div>
-
-<div class="painel">
-<h3>Histórico de lançamentos</h3>
-
-<div class="acoes" id="acoesSelecao" style="display:none">
-<button class="botao-azul" id="alterarSelecionado">ALTERAR</button>
-<button class="botao-vermelho" id="excluirSelecionado">TIRAR DA LISTA</button>
-<button class="botao-vermelho" id="sairSelecao">SAIR DA SELEÇÃO</button>
-</div>
-
-<div id="meses">Carregando comprovantes...</div>
-</div>
-
-<div class="painel" id="painelEdicao">
-<h3>Alterar comprovante</h3>
-<p id="arquivoEdicaoInfo"></p>
-
-<img id="imagemEdicao" style="display:none;width:100%;max-height:250px;object-fit:contain">
-<iframe id="pdfEdicao" style="display:none;width:100%;height:400px"></iframe>
-
-<label>Data do comprovante</label>
-<input type="date" id="editarData">
-
-<label>Valor total da conta (R$)</label>
-<input type="number" id="editarValor" step="0.01" min="0.01">
-
-<label>Descrição</label>
-<input type="text" id="editarDescricao">
-
-<label>Tipo de lançamento</label>
-<select id="editarTipo">
-<option value="">Selecione</option>
-<option value="entrada">Entrada</option>
-<option value="saida">Saída</option>
-</select>
-
-<label>Participação da esposa (R$)</label>
-<input type="number" id="editarParticipacaoEsposa" step="0.01" min="0">
-
-<div class="ajuda">O valor restante será identificado como sua participação.</div>
-<div id="previaEdicaoParticipacao" class="participacao"></div>
-
-<div class="acoes">
-<button id="salvarEdicao">SALVAR ALTERAÇÃO</button>
-<button class="botao-vermelho" id="cancelarEdicao">CANCELAR</button>
-</div>
-<div id="mensagemEdicao"></div>
-</div>
-</section>
-
-<!-- IMPOSTO -->
-<section class="tela" id="tela-imposto">
-<h2>🧾 Controle de impostos</h2>
-<div class="painel">
-<h3>Organização tributária</h3>
-<p>Área reservada para organizar rendimentos, despesas e documentos fiscais.</p>
-<p style="margin-top:12px;color:#777">Próxima etapa: adicionar relatórios e documentos para consulta.</p>
-</div>
-</section>
-
-<!-- HISTÓRICO -->
-<section class="tela" id="tela-historico">
-<h2>📖 Histórico</h2>
-<div class="painel">
-<p>Área reservada para futuras consultas.</p>
-</div>
-</section>
-
-<!-- RENDA -->
-<section class="tela" id="tela-renda">
-<h2>💰 Comprovante de renda</h2>
-<div class="painel">
-<h3>Declaração de renda</h3>
-<p>Área para calcular sua renda a partir dos lançamentos de entrada e gerar declaração em PDF.</p>
-<p style="margin-top:12px;color:#777">A declaração será preenchida com os valores reais registrados no Firebase.</p>
-</div>
-</section>
-
-</div>
-
-<div id="modal" onclick="this.style.display='none'">
-<img id="fotoGrande" alt="Comprovante ampliado">
-</div>
-
+<div id="modal" onclick="this.style.display='none'"><img id="fotoGrande" alt="Comprovante ampliado"></div>
 <script>
-const btnToggle = document.getElementById("btnToggle");
-const menuLateral = document.getElementById("menuLateral");
-
-btnToggle.addEventListener("click", () => {
-  menuLateral.classList.toggle("aberto");
-});
-
-document.querySelectorAll(".menu-item").forEach(item => {
-  item.addEventListener("click", () => {
-    const nome = item.dataset.tela;
-
-    document.querySelectorAll(".tela").forEach(tela => {
-      tela.classList.remove("ativa");
-    });
-
-    document.getElementById("tela-" + nome).classList.add("ativa");
-
-    document.querySelectorAll(".menu-item").forEach(menu => {
-      menu.classList.remove("ativo");
-    });
-
-    item.classList.add("ativo");
-    menuLateral.classList.remove("aberto");
-
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-});
-
-const hoje = new Date();
-document.getElementById("dataHoje").textContent =
-  String(hoje.getDate()).padStart(2,"0") + "/" +
-  String(hoje.getMonth()+1).padStart(2,"0") + "/" +
-  hoje.getFullYear();
+const btnToggle=document.getElementById("btnToggle"),menuLateral=document.getElementById("menuLateral");btnToggle.addEventListener("click",()=>menuLateral.classList.toggle("aberto"));document.querySelectorAll(".menu-item").forEach(item=>item.addEventListener("click",()=>{const nome=item.dataset.tela;document.querySelectorAll(".tela").forEach(tela=>tela.classList.remove("ativa"));document.getElementById("tela-"+nome).classList.add("ativa");document.querySelectorAll(".menu-item").forEach(menu=>menu.classList.remove("ativo"));item.classList.add("ativo");menuLateral.classList.remove("aberto");window.scrollTo({top:0,behavior:"smooth"})}));const hoje=new Date();document.getElementById("dataHoje").textContent=String(hoje.getDate()).padStart(2,"0")+"/"+String(hoje.getMonth()+1).padStart(2,"0")+"/"+hoje.getFullYear();
 </script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,collection,addDoc,onSnapshot,serverTimestamp,doc,updateDoc,deleteDoc,getDoc,setDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+const firebaseConfig={apiKey:"AIzaSyDsZUHf7ZEBatnMwwR4FKgPWLjZybIm9KI",authDomain:"walker-midia.firebaseapp.com",databaseURL:"https://walker-midia-default-rtdb.firebaseio.com",projectId:"walker-midia",storageBucket:"walker-midia.firebasestorage.app",messagingSenderId:"223143706690",appId:"1:223143706690:web:3c9e81a0d21173a59caddb"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app),tabela=collection(db,"comprovantes_pix"),$=id=>document.getElementById(id);
+const fotoInput=$("foto"),preview=$("preview"),pdfPreview=$("pdfPreview"),textoExtraido=$("textoExtraido"),nomeArquivo=$("nomeArquivo"),dataInput=$("dataComprovante"),valorInput=$("valor"),descricaoInput=$("descricao"),tipoInput=$("tipo"),participacaoInput=$("participacaoEsposa"),salvar=$("salvar"),mensagem=$("mensagem");
+let arquivoBase64=null,tipoArquivo=null,urlPDF=null,textoPDF="",registrosAtuais=[],selecionados=new Set(),modoSelecao=false,registroEditando=null;const SENHA_ALTERACAO="100";
+function moeda(valor){return Number(valor||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}function numeroSeguro(valor){return Number(valor||0)}
+function montarParticipacao(valorTotal,participacaoEsposa){const total=numeroSeguro(valorTotal),esposa=numeroSeguro(participacaoEsposa),voce=Math.max(0,total-esposa),area=document.createElement("div");area.className="participacao";if(voce>0){const item=document.createElement("span");item.className="voce";item.textContent="🟢 Você "+moeda(voce);area.appendChild(item)}if(esposa>0){const item=document.createElement("span");item.className="esposa";item.textContent="🟡 Esposa "+moeda(esposa);area.appendChild(item)}return area}
+function atualizarPrevia(valorId,esposaId,destinoId){const valor=numeroSeguro($(valorId).value),esposa=numeroSeguro($(esposaId).value),destino=$(destinoId);destino.innerHTML="";if(valor<=0||esposa<0||esposa>valor)return;destino.appendChild(montarParticipacao(valor,esposa))}
+valorInput.addEventListener("input",()=>atualizarPrevia("valor","participacaoEsposa","previaParticipacao"));participacaoInput.addEventListener("input",()=>atualizarPrevia("valor","participacaoEsposa","previaParticipacao"));$("editarValor").addEventListener("input",()=>atualizarPrevia("editarValor","editarParticipacaoEsposa","previaEdicaoParticipacao"));$("editarParticipacaoEsposa").addEventListener("input",()=>atualizarPrevia("editarValor","editarParticipacaoEsposa","previaEdicaoParticipacao"));
+function limparArquivo(){arquivoBase64=null;tipoArquivo=null;textoPDF="";preview.src="";preview.style.display="none";pdfPreview.src="";pdfPreview.style.display="none";textoExtraido.value="";textoExtraido.style.display="none";nomeArquivo.textContent="";if(urlPDF){URL.revokeObjectURL(urlPDF);urlPDF=null}}
+function lerBase64(arquivo){return new Promise((resolve,reject)=>{const leitor=new FileReader();leitor.onload=()=>resolve(leitor.result);leitor.onerror=()=>reject(new Error("Falha ao ler arquivo"));leitor.readAsDataURL(arquivo)})}
+async function reduzirFoto(arquivo){const imagem=new Image(),url=URL.createObjectURL(arquivo);try{await new Promise((resolve,reject)=>{imagem.onload=resolve;imagem.onerror=reject;imagem.src=url});const canvas=document.createElement("canvas"),escala=Math.min(1,1400/Math.max(imagem.width,imagem.height));canvas.width=Math.round(imagem.width*escala);canvas.height=Math.round(imagem.height*escala);canvas.getContext("2d").drawImage(imagem,0,0,canvas.width,canvas.height);let qualidade=.75,blob;do{blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",qualidade));if(!blob)throw new Error("Falha ao comprimir imagem");qualidade-=.10}while(blob.size>600*1024&&qualidade>=.35);if(blob.size>600*1024)throw new Error("Imagem muito grande");return await lerBase64(blob)}finally{URL.revokeObjectURL(url)}}
+async function lerTextoPDF(arquivo){const buffer=await arquivo.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:new Uint8Array(buffer)}).promise;let texto="";for(let n=1;n<=pdf.numPages;n++){const pagina=await pdf.getPage(n),conteudo=await pagina.getTextContent();texto+=conteudo.items.map(item=>item.str).join(" ")+"\n"}return texto.trim()}
+fotoInput.addEventListener("change",async()=>{const arquivo=fotoInput.files[0];if(!arquivo)return;limparArquivo();const ehPDF=arquivo.type==="application/pdf"||arquivo.name.toLowerCase().endsWith(".pdf");if(!ehPDF&&!arquivo.type.startsWith("image/")){mensagem.textContent="Escolha uma foto ou PDF.";return}if(arquivo.size>600*1024){mensagem.textContent="Arquivo acima de 600 KB.";fotoInput.value="";return}salvar.disabled=true;nomeArquivo.textContent="Arquivo: "+arquivo.name;try{if(ehPDF){tipoArquivo="pdf";urlPDF=URL.createObjectURL(arquivo);pdfPreview.src=urlPDF;pdfPreview.style.display="block";arquivoBase64=await lerBase64(arquivo);mensagem.textContent="PDF aberto. Lendo texto...";try{textoPDF=await lerTextoPDF(arquivo);textoExtraido.value=textoPDF;textoExtraido.style.display="block";mensagem.textContent=textoPDF?"PDF aberto e texto extraído.":"PDF aberto. Este arquivo precisa de OCR."}catch(e){console.error(e);mensagem.textContent="PDF aberto, mas não foi possível extrair texto."}}else{tipoArquivo="imagem";arquivoBase64=await reduzirFoto(arquivo);preview.src=arquivoBase64;preview.style.display="block";mensagem.textContent="Foto selecionada com sucesso."}}catch(e){limparArquivo();mensagem.textContent="Erro: "+e.message}finally{salvar.disabled=false}});
+salvar.addEventListener("click",async()=>{const valor=numeroSeguro(valorInput.value),descricao=descricaoInput.value.trim(),dataEscolhida=dataInput.value,tipo=tipoInput.value,participacaoEsposa=numeroSeguro(participacaoInput.value);if(!arquivoBase64){mensagem.textContent="Primeiro escolha uma foto ou PDF.";return}if(!dataEscolhida||valor<=0||!descricao||!tipo){mensagem.textContent="Preencha data, valor, descrição e tipo corretamente.";return}if(participacaoEsposa<0||participacaoEsposa>valor){mensagem.textContent="A participação da esposa não pode ser maior que o valor total.";return}const [ano,mes,dia]=dataEscolhida.split("-"),data=`${dia}/${mes}/${ano}`;salvar.disabled=true;mensagem.textContent="Salvando no Firebase...";try{const registro={valor,descricao,data,tipo,participacaoEsposa,participacaoInformada:true,criadoEm:serverTimestamp()};if(tipoArquivo==="imagem")registro.fotoBase64=arquivoBase64;if(tipoArquivo==="pdf"){registro.pdfBase64=arquivoBase64;registro.tipoArquivo="pdf";registro.textoPDF=textoPDF}await addDoc(tabela,registro);mensagem.textContent="Salvo com sucesso!";limparArquivo();fotoInput.value="";dataInput.value="";valorInput.value="";descricaoInput.value="";tipoInput.value="";participacaoInput.value="";$("previaParticipacao").innerHTML=""}catch(e){console.error(e);mensagem.textContent="Erro ao salvar: "+e.message}finally{salvar.disabled=false}});
+function converterData(data,criadoEm){if(data){const p=data.split("/");if(p.length===3){const d=Number(p[0]),m=Number(p[1]),a=Number(p[2]),r=new Date(a,m-1,d);if(r.getFullYear()===a&&r.getMonth()===m-1&&r.getDate()===d)return r}}return criadoEm?.toDate?.()||null}function chaveMes(data){return data?data.getFullYear()+"-"+String(data.getMonth()+1).padStart(2,"0"):"0000-00"}function nomeMes(chave){if(chave==="0000-00")return"Data não identificada";const[a,m]=chave.split("-").map(Number);return new Date(a,m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}function dataParaInput(data,criadoEm){const d=converterData(data,criadoEm);return d?[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"):""}
+function ativarSelecao(id){modoSelecao=true;$("acoesSelecao").style.display="flex";if(id&&!selecionados.has(id))selecionados.add(id);montarHistorico();atualizarTotalSelecionado()}function sairSelecao(){modoSelecao=false;selecionados.clear();$("acoesSelecao").style.display="none";montarHistorico();atualizarTotalSelecionado()}$("sairSelecao").addEventListener("click",sairSelecao);
+function atualizarTotalSelecionado(){let soma=0,q=0;registrosAtuais.forEach(r=>{if(selecionados.has(r.id)){soma+=numeroSeguro(r.dados.valor);q++}});$("totalSelecionado").textContent=moeda(soma);$("quantidadeSelecionada").textContent=q+(q===1?" comprovante selecionado":" comprovantes selecionados")}
+function abrirPDF(base64){try{const partes=base64.split(","),dados=atob(partes[1]),bytes=new Uint8Array(dados.length);for(let i=0;i<dados.length;i++)bytes[i]=dados.charCodeAt(i);const blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),janela=window.open(url,"_blank");if(!janela)mensagem.textContent="Permita abrir novas janelas para visualizar o PDF.";setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){mensagem.textContent="Não foi possível abrir o PDF."}}
+function abrirDocumentoEdicao(dados){$("imagemEdicao").style.display="none";$("pdfEdicao").style.display="none";$("arquivoEdicaoInfo").textContent="";if(dados.fotoBase64){$("imagemEdicao").src=dados.fotoBase64;$("imagemEdicao").style.display="block";$("arquivoEdicaoInfo").textContent="Foto original do comprovante"}else if(dados.pdfBase64){$("pdfEdicao").src=dados.pdfBase64;$("pdfEdicao").style.display="block";$("arquivoEdicaoInfo").textContent="PDF original do comprovante"}else $("arquivoEdicaoInfo").textContent="Este registro não possui arquivo."}
+$("alterarSelecionado").addEventListener("click",()=>{if(selecionados.size===0){alert("Selecione um comprovante.");return}if(selecionados.size>1){alert("Para alterar, selecione somente um documento.");return}const senha=prompt("Digite a senha para alterar o documento:");if(senha===null)return;if(senha!==SENHA_ALTERACAO){alert("Senha incorreta.");return}const id=[...selecionados][0],registro=registrosAtuais.find(i=>i.id===id);if(!registro){alert("Documento não encontrado.");return}registroEditando=registro;const d=registro.dados;$("editarData").value=dataParaInput(d.data,d.criadoEm);$("editarValor").value=d.valor||"";$("editarDescricao").value=d.descricao||"";$("editarTipo").value=d.tipo||"";$("editarParticipacaoEsposa").value=d.participacaoInformada===true?numeroSeguro(d.participacaoEsposa):"";atualizarPrevia("editarValor","editarParticipacaoEsposa","previaEdicaoParticipacao");abrirDocumentoEdicao(d);$("mensagemEdicao").textContent="";$("painelEdicao").style.display="block";$("painelEdicao").scrollIntoView({behavior:"smooth",block:"start"})});
+$("excluirSelecionado").addEventListener("click",async()=>{if(selecionados.size===0){alert("Selecione um lançamento.");return}if(selecionados.size>1){alert("Selecione somente um lançamento por vez.");return}const senha=prompt("Digite a senha para excluir:");if(senha===null)return;if(senha!==SENHA_ALTERACAO){alert("Senha incorreta. Nada foi excluído.");return}if(!confirm("Deseja excluir definitivamente este lançamento?"))return;const id=[...selecionados][0],botao=$("excluirSelecionado");botao.disabled=true;try{await deleteDoc(doc(db,"comprovantes_pix",id));registroEditando=null;$("painelEdicao").style.display="none";sairSelecao();alert("Lançamento excluído com sucesso.")}catch(e){console.error(e);alert("Erro ao excluir: "+e.message)}finally{botao.disabled=false}});
+$("salvarEdicao").addEventListener("click",async()=>{if(!registroEditando)return;const dataEscolhida=$("editarData").value,valor=numeroSeguro($("editarValor").value),descricao=$("editarDescricao").value.trim(),tipo=$("editarTipo").value,participacaoEsposa=numeroSeguro($("editarParticipacaoEsposa").value);if(!dataEscolhida||valor<=0||!descricao||!tipo){$("mensagemEdicao").textContent="Preencha data, valor, descrição e tipo corretamente.";return}if(participacaoEsposa<0||participacaoEsposa>valor){$("mensagemEdicao").textContent="A participação da esposa não pode ser maior que o valor total.";return}const[a,m,d]=dataEscolhida.split("-"),data=`${d}/${m}/${a}`,botao=$("salvarEdicao");botao.disabled=true;$("mensagemEdicao").textContent="Atualizando Firebase...";try{await updateDoc(doc(db,"comprovantes_pix",registroEditando.id),{data,valor,descricao,tipo,participacaoEsposa,participacaoInformada:true});$("mensagemEdicao").textContent="Alteração salva com sucesso!";registroEditando=null;$("painelEdicao").style.display="none";sairSelecao();mensagem.textContent="Documento atualizado. Os totais foram recalculados."}catch(e){console.error(e);$("mensagemEdicao").textContent="Erro ao alterar: "+e.message}finally{botao.disabled=false}});$("cancelarEdicao").addEventListener("click",()=>{registroEditando=null;$("painelEdicao").style.display="none"});
+function criarArquivo(dados){if(dados.fotoBase64){const img=document.createElement("img");img.src=dados.fotoBase64;img.className="foto";img.alt="Comprovante";img.addEventListener("click",e=>{e.stopPropagation();if(modoSelecao)return;$("fotoGrande").src=dados.fotoBase64;$("modal").style.display="flex"});return img}if(dados.pdfBase64){const b=document.createElement("button");b.textContent="ABRIR PDF";b.className="abrir-arquivo";b.addEventListener("click",e=>{e.stopPropagation();if(!modoSelecao)abrirPDF(dados.pdfBase64)});return b}const s=document.createElement("span");s.textContent="Sem arquivo";return s}
+function montarHistorico(){const elemento=$("meses");elemento.innerHTML="";if(!registrosAtuais.length){elemento.textContent="Nenhum comprovante registrado.";return}const grupos=new Map();registrosAtuais.forEach(r=>{if(!grupos.has(r.chaveMes))grupos.set(r.chaveMes,[]);grupos.get(r.chaveMes).push(r)});[...grupos.keys()].sort((a,b)=>b.localeCompare(a)).forEach(chave=>{const registros=grupos.get(chave);registros.sort((a,b)=>(b.dataObj?.getTime()||0)-(a.dataObj?.getTime()||0));let totalMes=0;const cartao=document.createElement("div");cartao.className="mes";const titulo=document.createElement("h3");titulo.textContent=nomeMes(chave);cartao.appendChild(titulo);const wrap=document.createElement("div");wrap.className="tabela";const tab=document.createElement("table"),thead=document.createElement("thead"),trh=document.createElement("tr"),cols=modoSelecao?["Selecionar","Data","Descrição","Tipo","Valor","Participação","Comprovante"]:["Data","Descrição","Tipo","Valor","Participação","Comprovante"];cols.forEach(n=>{const th=document.createElement("th");th.textContent=n;trh.appendChild(th)});thead.appendChild(trh);tab.appendChild(thead);const tbody=document.createElement("tbody");registros.forEach(r=>{const d=r.dados,tr=document.createElement("tr");totalMes+=numeroSeguro(d.valor);if(d.tipo==="entrada")tr.classList.add("linha-entrada");if(d.tipo==="saida")tr.classList.add("linha-saida");if(modoSelecao&&selecionados.has(r.id))tr.classList.add("linha-selecionada");if(modoSelecao){const td=document.createElement("td"),cb=document.createElement("input");cb.type="checkbox";cb.className="selecao";cb.checked=selecionados.has(r.id);cb.addEventListener("change",()=>{if(cb.checked)selecionados.add(r.id);else selecionados.delete(r.id);montarHistorico();atualizarTotalSelecionado()});td.appendChild(cb);tr.appendChild(td)}const tdData=document.createElement("td");tdData.textContent=d.data||"";const tdDesc=document.createElement("td");tdDesc.textContent=d.descricao||"";const tdTipo=document.createElement("td");tdTipo.textContent=d.tipo==="entrada"?"Entrada":d.tipo==="saida"?"Saída":"Não informado";tdTipo.className=d.tipo==="entrada"?"tipo-entrada":d.tipo==="saida"?"tipo-saida":"";const tdValor=document.createElement("td");tdValor.textContent=moeda(d.valor);const tdPart=document.createElement("td");if(d.participacaoInformada===true)tdPart.appendChild(montarParticipacao(d.valor,d.participacaoEsposa));else{const s=document.createElement("span");s.className="nao-informada";s.textContent="Não informada";tdPart.appendChild(s)}const tdArq=document.createElement("td");tdArq.appendChild(criarArquivo(d));tr.append(tdData,tdDesc,tdTipo,tdValor,tdPart,tdArq);tr.style.cursor="pointer";tr.addEventListener("click",e=>{if(e.target.closest("button,img,input"))return;if(!modoSelecao){ativarSelecao(r.id);return}if(selecionados.has(r.id))selecionados.delete(r.id);else selecionados.add(r.id);montarHistorico();atualizarTotalSelecionado()});tbody.appendChild(tr)});tab.appendChild(tbody);wrap.appendChild(tab);cartao.append(titulo,wrap);const resumo=document.createElement("div");resumo.className="mes-total";const qtd=document.createElement("span");qtd.textContent=registros.length+(registros.length===1?" lançamento neste mês":" lançamentos neste mês");const val=document.createElement("strong");val.textContent=moeda(totalMes);resumo.append(qtd,val);cartao.appendChild(resumo);elemento.appendChild(cartao)})}
 
-<script type="module" src="app.js"></script>
+// ===== GRÁFICO: COMPROMISSOS DE RECUPERAÇÃO =====
+const compromissosRef=collection(db,"recuperacao_saidas"),configRef=doc(db,"configuracoes","recuperacao");let adicionalAtual=11,configCarregada=false,compromissosAtuais=[];
+function mensagemGrafico(texto){$("mensagemGrafico").textContent=texto}
+function valorArredondado(n){return Math.round((Number(n)+Number.EPSILON)*100)/100}
+async function criarCompromissoSeNovo(registro){if(registro.dados.tipo!=="saida")return;const ref=doc(db,"recuperacao_saidas",registro.id);await runTransaction(db,async(tx)=>{const existente=await tx.get(ref);if(existente.exists())return;const valorSaida=numeroSeguro(registro.dados.valor),valorPercentual=valorArredondado(valorSaida*.30),adicional=valorArredondado(adicionalAtual),total=valorArredondado(valorPercentual+adicional);tx.set(ref,{origemId:registro.id,valorSaida,percentual:30,valorPercentual,adicional,total,codigo:"REC-"+registro.id,status:"pendente",dataSaida:registro.dados.data||"",descricao:registro.dados.descricao||"",criadoEm:serverTimestamp(),pagoEm:null})})}
+let sincronizacaoEmAndamento=false;
+async function sincronizarSaidas(){if(!configCarregada||sincronizacaoEmAndamento)return;sincronizacaoEmAndamento=true;try{for(const registro of registrosAtuais){if(registro.dados.tipo==="saida")await criarCompromissoSeNovo(registro)}}catch(e){console.error("Erro ao gerar compromissos:",e);mensagemGrafico("Não foi possível sincronizar compromissos: "+e.message)}finally{sincronizacaoEmAndamento=false}}
+async function carregarConfiguracao(){try{const snap=await getDoc(configRef);if(snap.exists()){const v=Number(snap.data().adicional);adicionalAtual=Number.isFinite(v)&&v>=0?v:11}else{await setDoc(configRef,{adicional:11,percentual:30,atualizadoEm:serverTimestamp()},{merge:true});adicionalAtual=11}$("adicionalGrafico").value=adicionalAtual;configCarregada=true;await sincronizarSaidas()}catch(e){console.error(e);mensagemGrafico("Erro ao carregar configuração: "+e.message)}}
+$("salvarAdicional").addEventListener("click",async()=>{const valor=Number($("adicionalGrafico").value);if(!Number.isFinite(valor)||valor<0){mensagemGrafico("Informe um adicional válido, igual ou maior que zero.");return}const botao=$("salvarAdicional");botao.disabled=true;try{await setDoc(configRef,{adicional:valorArredondado(valor),percentual:30,atualizadoEm:serverTimestamp()},{merge:true});adicionalAtual=valorArredondado(valor);mensagemGrafico("Adicional atualizado. Só será aplicado às próximas saídas.")}catch(e){console.error(e);mensagemGrafico("Erro ao salvar adicional: "+e.message)}finally{botao.disabled=false}});
+function renderizarCompromissos(){const lista=$("listaCompromissos");lista.innerHTML="";let total=0,pago=0,pendente=0;compromissosAtuais.forEach(c=>{const d=c.dados,v=numeroSeguro(d.total);total+=v;if(d.status==="pago")pago+=v;else pendente+=v});$("totalCompromissos").textContent=moeda(total);$("totalPago").textContent=moeda(pago);$("totalPendente").textContent=moeda(pendente);const pct=total>0?Math.max(0,Math.min(100,pago/total*100)):0;$("barraPaga").style.width=pct+"%";$("barraPendente").style.width=(100-pct)+"%";if(!compromissosAtuais.length){lista.textContent="Nenhum compromisso de saída registrado ainda.";return}compromissosAtuais.sort((a,b)=>{const da=converterData(a.dados.dataSaida,a.dados.criadoEm)?.getTime()||0,db=converterData(b.dados.dataSaida,b.dados.criadoEm)?.getTime()||0;return db-da}).forEach(c=>{const d=c.dados,card=document.createElement("div");card.className="compromisso";const topo=document.createElement("div");topo.className="compromisso-topo";const titulo=document.createElement("strong");titulo.textContent=d.descricao||"Saída sem descrição";const status=document.createElement("span");status.className=d.status==="pago"?"status-pago":"status-pendente";status.textContent=d.status==="pago"?"● PAGO":"● PENDENTE";topo.append(titulo,status);const detalhes=document.createElement("div");detalhes.className="compromisso-detalhes";detalhes.textContent=`Data: ${d.dataSaida||"Não informada"} · Código: ${d.codigo||c.id}\nSaída original: ${moeda(d.valorSaida)} · 30%: ${moeda(d.valorPercentual)} · Adicional: ${moeda(d.adicional)} · Compromisso: ${moeda(d.total)}`;detalhes.style.whiteSpace="pre-line";card.append(topo,detalhes);if(d.status!=="pago"){const botao=document.createElement("button");botao.textContent="MARCAR COMO PAGO";botao.addEventListener("click",async()=>{if(!confirm("Confirmar que este compromisso foi pago?"))return;botao.disabled=true;try{await updateDoc(doc(db,"recuperacao_saidas",c.id),{status:"pago",pagoEm:serverTimestamp()})}catch(e){console.error(e);mensagemGrafico("Erro ao marcar como pago: "+e.message);botao.disabled=false}});card.appendChild(botao)}else{const pagoEm=document.createElement("div");pagoEm.className="compromisso-detalhes";pagoEm.textContent="Pagamento registrado. O compromisso permanece no histórico.";card.appendChild(pagoEm)}lista.appendChild(card)})}
+onSnapshot(compromissosRef,snapshot=>{compromissosAtuais=snapshot.docs.map(d=>({id:d.id,dados:d.data()}));renderizarCompromissos()},e=>{console.error(e);mensagemGrafico("Erro ao carregar compromissos: "+e.message)});
+
+// Carrega configuração antes de criar qualquer compromisso, evitando adicional incorreto.
+onSnapshot(configRef,snap=>{if(snap.exists()){const v=Number(snap.data().adicional);if(Number.isFinite(v)&&v>=0){adicionalAtual=v;$("adicionalGrafico").value=v}}},e=>console.error("Erro ao acompanhar configuração:",e));
+carregarConfiguracao();
+
+// Atualização original em tempo real dos lançamentos.
+onSnapshot(tabela,snapshot=>{let totalGeral=0;registrosAtuais=[];snapshot.forEach(documento=>{const dados=documento.data(),dataObj=converterData(dados.data,dados.criadoEm);registrosAtuais.push({id:documento.id,dados,dataObj,chaveMes:chaveMes(dataObj)});totalGeral+=numeroSeguro(dados.valor)});const idsExistentes=new Set(registrosAtuais.map(r=>r.id));for(const id of selecionados)if(!idsExistentes.has(id))selecionados.delete(id);$("total").textContent=moeda(totalGeral);montarHistorico();atualizarTotalSelecionado();sincronizarSaidas()},erro=>{console.error(erro);mensagem.textContent="Erro ao carregar histórico: "+erro.message});
+</script>
 </body>
 </html>
